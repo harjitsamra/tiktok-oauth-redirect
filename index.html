@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+  <html><head><title>TikTok OAuth Redirect</title></head>
+<body>
+<p id="msg">Redirecting...</p>
+<script>
+var qs = window.location.search;
+var params = new URLSearchParams(qs);
+var code = params.get('code');
+if (code) {
+window.location.replace('http://localhost:53682/callback' + qs);
+setTimeout(function() {
+document.getElementById('msg').innerHTML = 'If nothing happened, copy this code:<br><code style="font-size:1.3em;user-select:all">' + code + '</code>';
+}, 1500);
+} else {
+document.getElementById('msg').textContent = 'No code parameter found in URL.';
+}
+</script>
+  </body>
+  </html>
+  
